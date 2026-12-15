@@ -91,15 +91,15 @@ function everyNight(fn) {
 test('imageExplain: one text for each of the six layer and view combinations, naming every mark its view draws', () => {
   const names = { density: 'Density', pressure: 'Pressure', impedance: 'Impedance' };
   // What each view draws (js/app.js renderImage, charts.stipple): raw dots scale with the value;
-  // the change view draws a loss blue and a gain ink (white); density's change view greys out regions
+  // the change view draws a loss blue and a gain ink (near black); density's change view greys out regions
   // below the noise; impedance outlines the parts it does not measure with hollow dots.
   const marks = {
-    'density raw': [/bigger, brighter dots/i, /denser tissue/],
+    'density raw': [/bigger, darker dots/i, /denser tissue/],
     'pressure raw': [/bigger dots/i, /more pressure/],
     'impedance raw': [/bigger dots/i, /hollow dots outline/],
-    'density diff': [/first week/, /blue dots mean less/i, /white dots more/, /small grey dots/, /noise/],
-    'pressure diff': [/first week/, /blue dots mean less/i, /white dots more/],
-    'impedance diff': [/first week/, /blue dots mean less/i, /white dots more/, /hollow dots outline/]
+    'density diff': [/first week/, /blue dots mean less/i, /black dots more/, /small grey dots/, /noise/],
+    'pressure diff': [/first week/, /blue dots mean less/i, /black dots more/],
+    'impedance diff': [/first week/, /blue dots mean less/i, /black dots more/, /hollow dots outline/]
   };
   const texts = new Set();
   for (const layer of ['density', 'pressure', 'impedance']) for (const view of ['raw', 'diff']) {

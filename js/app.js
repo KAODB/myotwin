@@ -186,19 +186,19 @@
   var CARD_NAMES = { muscle: 'Muscle', sleep: 'Sleep', cardio: 'Heart and breathing', radiation: 'Radiation' };
 
   // The sentence above the body image, one per layer and view, each true to what that view draws
-  // (js/imaging.js and charts.stipple): a dot's size and brightness follow the value; in the change
-  // view a loss is blue and a gain ink (white); density's change view greys out regions below the
+  // (js/imaging.js and charts.stipple): a dot's size and darkness follow the value; in the change
+  // view a loss is blue and a gain ink (near black); density's change view greys out regions below the
   // noise as the smallest dots; impedance measures only the calves, so the rest is hollow outline dots.
   var IMAGE_EXPLAIN = {
     density: { name: 'Density',
-      raw: 'is how much tissue last night\'s cosmic rays passed through. Bigger, brighter dots mean denser tissue.',
-      diff: 'is how much tissue the cosmic rays passed through, this week against your first week here. Blue dots mean less than then, white dots more, and the small grey dots a change too small to tell from noise.' },
+      raw: 'is how much tissue last night\'s cosmic rays passed through. Bigger, darker dots mean denser tissue.',
+      diff: 'is how much tissue the cosmic rays passed through, this week against your first week here. Blue dots mean less than then, black dots more, and the small grey dots a change too small to tell from noise.' },
     pressure: { name: 'Pressure',
       raw: 'is where your body pressed on the mattress. Bigger dots mean more pressure.',
-      diff: 'is where your body pressed on the mattress, this week against your first week here. Blue dots mean less than then, white dots more.' },
+      diff: 'is where your body pressed on the mattress, this week against your first week here. Blue dots mean less than then, black dots more.' },
     impedance: { name: 'Impedance',
       raw: 'is the electrical reading of your calf muscle, from the strip under your legs. Bigger dots mean a stronger reading; hollow dots outline the parts it does not measure.',
-      diff: 'is the electrical reading of your calf muscle, this week against your first week here. Blue dots mean less than then, white dots more; hollow dots outline the parts it does not measure.' }
+      diff: 'is the electrical reading of your calf muscle, this week against your first week here. Blue dots mean less than then, black dots more; hollow dots outline the parts it does not measure.' }
   };
   function imageExplain(layer, view) {
     var e = IMAGE_EXPLAIN[layer] || IMAGE_EXPLAIN.density;
@@ -392,7 +392,7 @@
     // One line at every desktop width: baseline nights read "Baseline night 3" (the plate note says they are on Earth).
     $('brief-date').textContent = ' · ' + (r.missionDay < 0 ? dayLabel(r) : ENV_NAMES[env] + ', ' + dayLabel(r).toLowerCase());
     renderHeadline(scrub(a.headline));
-    // The accent colour is reserved for attention: the headline carries it only when a check is on Watch or Report.
+    // --attn is reserved for attention: the headline carries it only when a check is on Watch or Report.
     $('headline').classList.toggle('headline-attn', a.cards.some(function (c) { return isFlag(c.status); }));
     a.cards.forEach(renderCard);
   }
@@ -620,7 +620,7 @@
       label = 'Change since arrival: ' + state.layer + ', ' + (left ? kept.length + ' of the last ' : 'last ') + nights.length +
         (nights.length === 1 ? ' night' : ' nights') + ' accumulated' + (left ? ' (' + left + ' left out: raised radiation)' : '') +
         ', compared with the first ' + WINDOW + ' nights, averaged per body region';
-      cap = 'Change in ' + LAYER_WORDS[state.layer] + ' since arrival, the last week against the first. Blue dots are loss, white dots gain' +
+      cap = 'Change in ' + LAYER_WORDS[state.layer] + ' since arrival, the last week against the first. Blue dots are loss, black dots gain' +
         (state.layer === 'density' && !outlineOnly ? '; the smallest dots are below the noise.' : '.');
       if (outlineOnly) {
         cap = note = 'Radiation was raised on every night of the last week, so there is no density image for this week.';
@@ -707,7 +707,7 @@
 
   // The marks of the checks on the plate, drawn into its ink layer (which does not clip): a ring on
   // each body part (dashed for the whole-body radiation check); a check on Watch or Report gets the
-  // accent, a centre dot and a slow halo; the selected check an outer blue ring. On wide layouts,
+  // attention colour, a centre dot and a slow halo; the selected check an outer ring in the accent. On wide layouts,
   // where the notes stand to the right of the plate, a hairline leader runs from each ring to the
   // top rule of its note.
   function drawLeaders() {
@@ -1024,7 +1024,7 @@
   // when it differs, so the toggle events this causes find nothing to change (syncOpenRow).
   var shownCard = null, rowToOpen = null;
   // The sparkline in a check row's title: that check's nightly values for the 30 nights up to the
-  // selected night (the series its trend chart judges), in the accent only on Watch or Report.
+  // selected night (the series its trend chart judges), in the attention colour only on Watch or Report.
   var SPARK_W = 120, SPARK_H = 28, SPARK_NIGHTS = 30;
   function renderSpark(row, id, status) {
     var k = CARD_IDS.indexOf(id), i = idx(), vals = [];
@@ -1068,17 +1068,15 @@
   }
 
   // ---- render: the landing section --------------------------------------------------
-  // The live line under the buttons, the orange light on attention nights, and the state lines of
-  // the three step cards (stepStates).
+  // The live line under the buttons and the state lines of the three step cards (stepStates).
   function renderLanding(ci) {
     var a = assessment(), r = rec();
     $('hero-place').textContent = r.missionDay < 0 ? dayLabel(r) : ENV_NAMES[data.gen.scenario.env] + ', night ' + r.missionDay;
-    $('top').classList.toggle('hero-attn', a.cards.some(function (c) { return isFlag(c.status); }));
     var states = stepStates(a.cards, ci);
     Array.prototype.forEach.call(document.querySelectorAll('#steps .step'), function (step, k) {
       var st = states[k], now = step.querySelector('.step-now');
       clear(now);
-      // Only step 1 carries a status mark; the other two lines are plain words (step 2 sits on blue).
+      // Only step 1 carries a status mark; the other two lines are plain words (step 2 sits on ink).
       if (k === 0) now.appendChild(statusEl(st.status, st.text)); else now.textContent = st.text;
       step.querySelector('.step-go').textContent = st.go;
     });

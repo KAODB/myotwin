@@ -179,8 +179,9 @@ every clinical judgement are the team member's. Details:
 Apache License 2.0. See [LICENSE](LICENSE).
 
 Code from others: Anime.js 4.5.0 by Julian Garnier (MIT), used unchanged for
-motion; see [vendor/README.md](vendor/README.md). The page loads no font
-files; the Garamond files in `fonts/` (SIL OFL 1.1) are from an earlier
-version and are no longer used.
+motion; see [vendor/README.md](vendor/README.md). The page loads one
+font file, Instrument Serif (SIL OFL 1.1, for the large headings), from
+`fonts/`; nothing is fetched from another site. The Garamond files in
+`fonts/` (SIL OFL 1.1) are from an earlier version and are no longer used.
 
 MyoTwin is not a medical device. It does not diagnose or treat.

@@ -89,14 +89,14 @@
   }
 
   // Perceptually ordered ramps built from the palette in css/style.css: 'heat' is a single-hue
-  // ramp black - working blue - white; 'diverging' is blue - neutral - accent (safe for red-green
+  // ramp black - data blue - white; 'diverging' is blue - neutral - rust (safe for red-green
   // colour blindness), centred on 0 by the caller; 'gray' stays neutral. In a browser the stops
   // are read from --map-heat and --map-diverging on <body>; these copies of the same values are
   // used in Node and as a fallback.
   var MAPS = {
     gray: [[12, 16, 24], [235, 239, 245]],
-    heat: [[2, 7, 10], [1, 79, 117], [2, 151, 222], [166, 221, 245], [252, 255, 255]],
-    diverging: [[1, 79, 117], [2, 151, 222], [220, 228, 234], [252, 115, 77], [178, 63, 31]]
+    heat: [[2, 7, 10], [1, 79, 117], [2, 108, 160], [166, 221, 245], [252, 255, 255]],
+    diverging: [[1, 79, 117], [2, 108, 160], [220, 228, 234], [178, 63, 31], [122, 42, 20]]
   };
 
   /** Hex stops ("#rrggbb #rrggbb ...") as [[r, g, b], ...], or null when there are fewer than two. */
@@ -842,7 +842,7 @@
 
   /**
    * One dot of the stipple for a cell value: { r (px), tone, alpha } or null for no dot.
-   * mode 'raw': size and brightness rise with the value from min to max (ink).
+   * mode 'raw': size and darkness rise with the value from min to max (ink).
    * mode 'diff': size follows the size of the change; a loss is blue, a gain ink.
    * code: overlay code of the cell, 1 = below the noise (smallest quiet dot), 2 = outline of a
    * region that is not measured (hollow dot). The radius runs from 0.16 to 0.5 of a cell, by the
@@ -870,7 +870,7 @@
     var m = /#([0-9a-f]{6})\b/i.exec(String(s || ''));
     return m ? [0, 2, 4].map(function (i) { return parseInt(m[1].slice(i, i + 2), 16); }) : null;
   }
-  var TONES = { ink: [234, 242, 247], blue: [2, 151, 222], quiet: [143, 163, 177] };
+  var TONES = { ink: [25, 25, 25], blue: [2, 108, 160], quiet: [94, 94, 94] };
   /** Dot tones from the stylesheet (--ink, --blue, --quiet), with these copies as the fallback. */
   function themeTones() {
     var doc = root.document;
@@ -993,7 +993,7 @@
 
   /**
    * The night ruler into an <svg>: one tick per night, taller every ten mission nights; baseline
-   * nights quiet, nights up to the selected one brighter; labels "Arrival", 10, 20...; a blue marker
+   * nights quiet, nights up to the selected one darker; labels "Arrival", 10, 20...; an accent marker
    * on the selected night. opts: { days: [missionDay], selected: index, events: [{ from, to, label }] }
    * `events` (indices into days) are drawn as a short bracket above the ticks with a tiny label at its
    * start, above the ruler and away from the tick numbers; a label that would run into the previous
