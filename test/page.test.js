@@ -126,7 +126,7 @@ test('four zones in order, each with a focusable heading; the ruler sits after t
     assert.ok(h, zone + ' heading');
     assert.strictEqual((h[1] || h[2]).trim(), heads[zone], zone);
   }
-  assert.match(bodyHtml, /class="zone-blue"|class="sec zone zone-blue" id="checkin-zone"/);
+  assert.match(bodyHtml, /class="sec zone zone-ask" id="checkin-zone"/);
   const i = (s) => bodyHtml.indexOf(s);
   assert.ok(i('id="today"') < i('id="timeline"') && i('id="timeline"') < i('id="how-zone"'));
   assert.match(bodyHtml, /<div class="step-zones">/);
@@ -149,11 +149,11 @@ test('the four check rows sit in their card, closed in the markup', () => {
   assert.doesNotMatch(html, /<details[^>]*\bopen\b/);
 });
 
-test('no three-row guide, no fonts loaded, no italics; the sensors and the check-in are not inside a <details>', () => {
+test('no three-row guide, only the heading font loaded, no italics; the sensors and the check-in are not inside a <details>', () => {
   assert.doesNotMatch(html, /id="guide|class="guide/);
-  assert.doesNotMatch(html, /rel="preload"|\.woff2/);
+  assert.deepStrictEqual(html.match(/[\w./-]+\.woff2/g), ['fonts/instrument-serif-latin-400-normal.woff2']);
   const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
-  assert.doesNotMatch(css, /@font-face|font-style:\s*italic|Garamond/);
+  assert.doesNotMatch(css, /font-style:\s*italic|Garamond/);
   assert.doesNotMatch(bodyHtml, /<i\b|<em\b/);
   const opens = [...bodyHtml.matchAll(/<details\b|<\/details>/g)];
   const inside = (id) => {
@@ -235,7 +235,7 @@ test('wording: "last night" for the night just slept, plain table and what-if wo
   assert.match(html, /<th scope="col">Taken together<\/th>/);
   for (const s of ["'Last night was '", "'Last night\\'s dose replays what NASA\\'s Curiosity rover measured on Mars on sol '",
     "'Last night\\'s dose replays what NASA\\'s Lunar Reconnaissance Orbiter measured in lunar orbit on the night of '",
-    "'Radiation was raised last night, so last night\\'s tracks are left out of the density image.'", 'Blue dots are loss, white dots gain',
+    "'Radiation was raised last night, so last night\\'s tracks are left out of the density image.'", 'Blue dots are loss, black dots gain',
     "'the right side of the picture'"]) assert.ok(app.includes(s), s);
   assert.doesNotMatch(app, /ink dots gain|' side\.'|Tonight/);
   assert.strictEqual(rules.CHECKIN.verdicts['agree-clear'], 'You and the bunk agree: nothing has changed.');

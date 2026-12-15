@@ -328,15 +328,14 @@ shared and captured:
 - Landing section (`section.hero#top`, at least one screen tall): label, the page's only `h1`
   (`#hero-title`), the lead, "Start this morning's brief" (to Step 1) and "How it works", the live
   line `#hero-place` ("Mars, night 42"; baseline nights "Baseline night N"), and three step
-  cards (`ol#steps`, links to the three steps; Step 2's card is Electric Blue with night text). Each
+  cards (`ol#steps`, links to the three steps; Step 2's card is ink with white text). Each
   card's state line comes from `stepStates(cards, checkin) -> [{ status, text, go }]` (presentation
   helpers, `test/presentation.test.js`): Step 1 "All four checks in range" / "N check(s) need(s)
   attention" / "Not enough data yet" with its status mark; Step 2 "Not done yet · 30 seconds" /
   "Done · nothing flagged" / "Done · N things flagged" (the check-in's `flags`); Step 3 "Nothing new
-  today" / "N things to do" (all actions in Today's list). The section carries `.hero-attn` (a small
-  orange light at its foot) only while a check is on Watch or Report.
+  today" / "N things to do" (all actions in Today's list).
 - Step 1 (`#overnight`): label, the engine headline (`splitHeadline`; the emphasised line in the
-  accent on Watch or Report), `#brief-title` ("Morning brief · Mars, night 42", the zone heading
+  attention colour on Watch or Report), `#brief-title` ("Morning brief · Mars, night 42", the zone heading
   and the skip link's target), the notice. Card 1 (`#brief`): a toolbar (label, "Three ways to
   look at last night's scan.", layer pills, view pills), one sentence `#image-explain` from
   `imageExplain(layer, view) -> { name, text }` (presentation helpers; one sentence per layer and
@@ -349,7 +348,7 @@ shared and captured:
   radiation `#rad-source` and the closed sub-rows "The solar storm, hour by hour" (S3) and "Where the
   particles came from"; in every check a closed sub-row "NASA on this risk". The open row follows
   `state.card`; a click on a title updates the state at once; `toggle` covers other openings.
-- Step 2 (`#checkin-zone`, a block of Electric Blue): heading "Morning check-in.", and the check-in
+- Step 2 (`#checkin-zone`, a sand band): heading "Morning check-in.", and the check-in
   always visible on one night card (`#checkin`, not a `<details>`): pill toggles, the temperature
   field, `#checkin-meta` (status or "Not done yet · about 30 seconds"), the result, and the
   comparison table once done.
@@ -399,21 +398,21 @@ shared and captured:
 
 Colour scheme and type (`css/style.css`, palette at the top; `test/palette.test.js` checks it):
 
-- Three colours only: Midnight Black `--night #02070A` is the ground; Electric Blue `--blue
-  #0297DE` is the main colour, used boldly (the light at the foot of the landing section and of "How
-  it works", the Step 2 block and its step card, the primary button, pressed pills, the current
-  step, links, focus, the selected night, tracks, a loss in the change view); Cantaloupe Orange
-  `--accent #FC734D` only where something needs attention (Watch and Report marks and words, the
-  emphasised line of the attention headline, the attention light on the landing section). Text
-  `--ink #EAF2F7` and `--quiet #8FA3B1`; cards `--panel #0B1013`; hairlines `--line`, `--line-2`
-  (ink at 12% and 24%). On blue, text is `--on-blue` (night, 6.25:1) or `--on-blue-quiet` (night at
-  80%, 4.97:1), never ink or white. No other colour appears in the stylesheet (apart from the
-  `--map-*` scales); every text colour meets WCAG AA on each surface it is used on.
-- Bordered cards (14 to 18 px corners), pill buttons and pill toggles, no shadows, no icon sets.
-  The only gradients: the lights at the foot of the landing section and of "How it works", and the
-  faint line grid behind the landing section.
-- Type: the system sans stack for everything and the system mono stack for small capital labels.
-  No web fonts are loaded (the Garamond files stay in `fonts/`, unused); no italics.
+- Ivory `--ground #F8F5F2` is the page; cards `--panel #FFFFFF` with a warm hairline `--line
+  #E6E0D8`, which is also the sand ground of the Step 2 band. Text `--ink #191919` and `--quiet
+  #5E5E5E`. The primary button, pressed pills, the current step and the Step 2 card are filled with
+  ink; text on them is `--on-ink` (white) or `--on-ink-quiet`. Deep brown `--accent #5A3E3A` is used
+  sparingly (links, eyebrows, hover, focus, the selected night, tracks). Rust red `--attn #B23F1F`
+  only where something needs attention (Watch and Report marks and words, the emphasised line of the
+  attention headline). `--blue #026CA0` is a data colour: only a loss in the change view. No other
+  colour appears in the stylesheet (apart from the `--map-*` scales); every text colour meets WCAG
+  AA on each surface it is used on.
+- Bordered cards (14 to 18 px corners), pill buttons and pill toggles; no shadows, no gradients, no
+  icon sets.
+- Type: Instrument Serif 400 for the landing title, the Step 1 headline and the section titles; the
+  system sans stack for everything else and the system mono stack for small capital labels. The one
+  font file is served from `fonts/` (the CSP allows fonts from this site only); no italics. The
+  Garamond files stay in `fonts/`, unused.
 
 Motion (`js/motion.js`, Anime.js; `js/app.js` calls only this API and never `anime`):
 
@@ -443,7 +442,7 @@ Motion (`js/motion.js`, Anime.js; `js/app.js` calls only this API and never `ani
   comparison table's rows fade in one after another as it appears.
 - Check rows carry a sparkline in their title (between the title and the meta text; 120 x 28 px,
   `aria-hidden`): that check's judged values for the 30 nights up to the selected night,
-  `charts.sparkPoints` (tested), last point marked, ink, the accent only on Watch or Report; hidden
+  `charts.sparkPoints` (tested), last point marked, ink, the attention colour only on Watch or Report; hidden
   under 700 px. The trend chart reads the night under the pointer (`charts.nearestDay`, tested): a
   hairline at that night and one line above the plot ("Night 31 · 7.84 deg"; the value only up to
   the selected night); a press and release that stays within 5 px (`isTap`, presentation helpers)
