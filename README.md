@@ -38,11 +38,11 @@ Demo, seven slides: [PDF](https://kaodb.github.io/myotwin/demo/slides/MyoTwin-de
 
 Screenshots:
 
-![The start screen on Mars, night 45: the navigation with the three numbered steps, the title, a start button and three step cards. The first card says one check needs attention; the second, in blue, is the check-in the crew member fills in](demo/screenshots/brief-mars-day45.png)
+![The start screen on Mars, night 45: the navigation with the three numbered steps, the title, a start button and three step cards. The first card says one check needs attention; the second, in black, is the check-in the crew member fills in](demo/screenshots/brief-mars-day45.png)
 
 ![Step 1 on Mars, night 42, measured while the crew member slept: the body image with switches for three layers and one sentence that explains the layer shown, the sleeper drawn as a stipple of dots, and four readings beside it; muscle is on Watch](demo/screenshots/overnight-mars-day42.png)
 
-![Step 2 on Mars, night 62, the part the crew member fills in, on a blue block: mood, temperature and what they notice on the left; what it means and what to do on the right](demo/screenshots/checkin-mars-day62.png)
+![Step 2 on Mars, night 62, the part the crew member fills in, on a sand-coloured block: mood, temperature and what they notice on the left; what it means and what to do on the right](demo/screenshots/checkin-mars-day62.png)
 
 ![Step 3 on Mars, night 62: one card from the bunk for heart and breathing and one from the check-in, each with numbered actions and who decides; the night ruler below](demo/screenshots/today-mars-day62.png)
 
